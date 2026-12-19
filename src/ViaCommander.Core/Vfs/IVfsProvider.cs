@@ -83,7 +83,7 @@ public sealed class OwnedStream : Stream
     {
         var owners = Interlocked.Exchange(ref _owners, null);
         if (owners is null) return;
-        foreach (var o in owners.Reverse())
+        foreach (var o in Enumerable.Reverse(owners))
         {
             try { o.Dispose(); } catch { /* uvoľnenie nesmie zhodiť operáciu */ }
         }

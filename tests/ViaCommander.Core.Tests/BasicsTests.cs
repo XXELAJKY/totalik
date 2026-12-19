@@ -166,7 +166,9 @@ public class ConfigTests
 
         File.WriteAllText(t.P("s.json"), "{ nie je json");
         var recovered = store.Load();
-        Assert.Equal("light", recovered.Theme);
+        Assert.Equal("system", recovered.Theme);
+        Assert.Equal("via", recovered.Style);
+        Assert.Equal(14, recovered.FontSize);
         Assert.True(File.Exists(t.P("s.json.bad")));
     }
 

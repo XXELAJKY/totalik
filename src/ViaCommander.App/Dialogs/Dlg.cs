@@ -19,8 +19,7 @@ public static class Dlg
             ShowInTaskbar = false,
             Owner = owner
         };
-        w.SetResourceReference(Control.BackgroundProperty, "WindowBg");
-        w.SetResourceReference(Control.ForegroundProperty, "TextFg");
+        ViaCommander.App.Services.Appearance.ApplyTo(w);
         return w;
     }
 

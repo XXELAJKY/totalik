@@ -15,9 +15,19 @@ public sealed class SettingsWindow : Window
         Width = 460; SizeToContent = SizeToContent.Height;
         ResizeMode = ResizeMode.NoResize;
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
-        SetResourceReference(BackgroundProperty, "WindowBg");
 
         var root = new StackPanel { Margin = new Thickness(16) };
+        root.Children.Add(Dlg.Label("Štýl okna:", false, new Thickness(0, 0, 0, 2)));
+        var style = new ComboBox { ItemsSource = new[] { "Via.Commander", "Microsoft 365" }, SelectedIndex = s.Style == "m365" ? 1 : 0 };
+        root.Children.Add(style);
+        root.Children.Add(Dlg.Label("Téma:", false, new Thickness(0, 10, 0, 2)));
+        var theme = new ComboBox { ItemsSource = new[] { "Svetlá", "Tmavá", "Podľa systému" }, SelectedIndex = s.Theme == "light" ? 0 : s.Theme == "dark" ? 1 : 2 };
+        root.Children.Add(theme);
+        root.Children.Add(Dlg.Label("Veľkosť písma:", false, new Thickness(0, 10, 0, 2)));
+        var sizes = new[] { 12, 13, 14, 15, 16, 18 };
+        var font = new ComboBox { ItemsSource = sizes.Select(x => x + " px").ToList(), SelectedIndex = Math.Max(0, Array.IndexOf(sizes, (int)Math.Round(s.FontSize))) };
+        root.Children.Add(font);
+        root.Children.Add(new Separator { Margin = new Thickness(0, 14, 0, 12) });
         var confirm = new CheckBox { Content = "Pýtať sa pred zmazaním", IsChecked = s.ConfirmDelete, Margin = new Thickness(0, 0, 0, 6) };
         var recycle = new CheckBox { Content = "Mazať do koša (iba lokálne súbory)", IsChecked = s.UseRecycleBin, Margin = new Thickness(0, 0, 0, 6) };
         var hidden = new CheckBox { Content = "Zobrazovať skryté súbory", IsChecked = s.ShowHidden, Margin = new Thickness(0, 0, 0, 6) };
@@ -32,12 +42,16 @@ public sealed class SettingsWindow : Window
         var bar = Dlg.Buttons();
         Dlg.AddButton(bar, "OK", true, false, () =>
         {
+            s.Style = style.SelectedIndex == 1 ? "m365" : "via";
+            s.Theme = theme.SelectedIndex switch { 0 => "light", 1 => "dark", _ => "system" };
+            s.FontSize = sizes[Math.Max(0, font.SelectedIndex)];
             s.ConfirmDelete = confirm.IsChecked == true;
             s.UseRecycleBin = recycle.IsChecked == true;
             s.ShowHidden = hidden.IsChecked == true;
             s.Verify = verify.SelectedIndex switch { 0 => VerifyMode.None, 1 => VerifyMode.Size, _ => VerifyMode.Hash };
             s.ExternalEditor = string.IsNullOrWhiteSpace(editor.Text) ? null : editor.Text.Trim().Trim('"');
             Svc.Current.SaveSettings();
+            Appearance.Apply();
             DialogResult = true;
         });
         Dlg.AddButton(bar, "Zrušiť", false, true, Close);

@@ -19,6 +19,9 @@ public partial class App : Application
         try
         {
             Svc.Create();
+            Appearance.Apply();
+            EventManager.RegisterClassHandler(typeof(Window), FrameworkElement.LoadedEvent,
+                new RoutedEventHandler((s, _) => { if (s is Window w) Appearance.ApplyTo(w); }));
             CleanTempCache();
             new MainWindow().Show();
         }

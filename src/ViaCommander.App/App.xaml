@@ -21,12 +21,30 @@
         <SolidColorBrush x:Key="CursorInactiveBg" Color="#FFC9D3E3"/>
         <SolidColorBrush x:Key="HeaderBg" Color="#FFF0F2F5"/>
         <SolidColorBrush x:Key="FKeyBg" Color="#FFE9ECF0"/>
+        <SolidColorBrush x:Key="CursorMarkedFg" Color="#FFFFD0D0"/>
+        <SolidColorBrush x:Key="PathLineBrush" Color="Transparent"/>
+        <SolidColorBrush x:Key="RowBarActive" Color="Transparent"/>
+        <SolidColorBrush x:Key="RowBarInactive" Color="Transparent"/>
+        <SolidColorBrush x:Key="HoverBg" Color="#FFD6DEEC"/>
+        <SolidColorBrush x:Key="DriveGroupBg" Color="#FFE4E7ED"/>
+        <SolidColorBrush x:Key="DriveActiveBg" Color="#FFFFFFFF"/>
+        <SolidColorBrush x:Key="DriveActiveFg" Color="#FF164A9E"/>
+        <SolidColorBrush x:Key="DriveInactiveFg" Color="#FF2B3345"/>
+        <CornerRadius x:Key="PanelCorner">6</CornerRadius>
+        <CornerRadius x:Key="ControlCorner">5</CornerRadius>
+        <Thickness x:Key="PathBorderThickness">0</Thickness>
+        <Thickness x:Key="RowBarThickness">0</Thickness>
+        <CornerRadius x:Key="DriveGroupCorner">7</CornerRadius>
+        <Thickness x:Key="DriveGroupPadding">2</Thickness>
+        <Thickness x:Key="ToolbarMargin">0</Thickness>
+        <CornerRadius x:Key="ToolbarCorner">0</CornerRadius>
+        <Thickness x:Key="ToolbarBorder">0,1,0,1</Thickness>
+        <CornerRadius x:Key="FKeyCorner">5</CornerRadius>
+        <sys:Double xmlns:sys="clr-namespace:System;assembly=System.Runtime" x:Key="AppFontSize">14</sys:Double>
+        <sys:Double xmlns:sys="clr-namespace:System;assembly=System.Runtime" x:Key="AppFontSizeSmall">13</sys:Double>
         <FontFamily x:Key="MonoFont">Consolas, Cascadia Mono, Courier New</FontFamily>
 
-        <Style TargetType="Window">
-            <Setter Property="FontFamily" Value="Segoe UI"/>
-            <Setter Property="FontSize" Value="12"/>
-        </Style>
+
 
         <Style x:Key="FKeyButton" TargetType="Button">
             <Setter Property="Background" Value="Transparent"/>
@@ -38,12 +56,12 @@
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
                         <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}" Padding="4,5">
+                                BorderThickness="{TemplateBinding BorderThickness}" Padding="4,7">
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter Property="Background" Value="#FFD6DEEC"/>
+                                <Setter Property="Background" Value="{DynamicResource HoverBg}"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -54,18 +72,21 @@
         <Style x:Key="ToolButton" TargetType="Button">
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="Foreground" Value="{DynamicResource TextFg}"/>
-            <Setter Property="Padding" Value="8,3"/>
+            <Setter Property="Padding" Value="9,4"/>
             <Setter Property="Margin" Value="1,2"/>
             <Setter Property="Focusable" Value="False"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="3" Padding="{TemplateBinding Padding}">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="{DynamicResource ControlCorner}" Padding="{TemplateBinding Padding}">
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="bd" Property="Background" Value="#FFD6DEEC"/>
+                                <Setter TargetName="bd" Property="Background" Value="{DynamicResource HoverBg}"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.45"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -73,23 +94,48 @@
             </Setter>
         </Style>
 
-        <Style x:Key="DriveButton" TargetType="Button" BasedOn="{StaticResource ToolButton}">
-            <Setter Property="Padding" Value="6,1"/>
-            <Setter Property="Margin" Value="1,1"/>
-            <Setter Property="FontSize" Value="11"/>
+        <Style x:Key="DriveButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{DynamicResource DriveInactiveFg}"/>
+            <Setter Property="Margin" Value="1,0"/>
+            <Setter Property="MinWidth" Value="40"/>
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="{DynamicResource ControlCorner}"
+                                BorderBrush="Transparent" BorderThickness="0,0,0,3" Padding="9,2,9,1">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="{DynamicResource HoverBg}"/>
+                            </Trigger>
+                            <Trigger Property="Tag" Value="active">
+                                <Setter TargetName="bd" Property="Background" Value="{DynamicResource DriveActiveBg}"/>
+                                <Setter TargetName="bd" Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource DriveActiveFg}"/>
+                                <Setter Property="FontWeight" Value="Bold"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
         </Style>
 
         <!-- Riadok zoznamu súborov: kurzor modrý v aktívnom paneli, bledý v neaktívnom; označené červeno. -->
         <Style x:Key="FileRow" TargetType="ListViewItem">
             <Setter Property="Foreground" Value="{DynamicResource TextFg}"/>
             <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
             <Setter Property="Padding" Value="0"/>
             <Setter Property="Margin" Value="0"/>
             <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="ListViewItem">
-                        <Border Background="{TemplateBinding Background}" Padding="2,1">
+                        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{DynamicResource RowBarThickness}" CornerRadius="3" Padding="2,2">
                             <GridViewRowPresenter Content="{TemplateBinding Content}" Columns="{Binding Path=View.Columns, RelativeSource={RelativeSource AncestorType=ListView}}"/>
                         </Border>
                     </ControlTemplate>
@@ -102,6 +148,7 @@
                 </DataTrigger>
                 <Trigger Property="IsSelected" Value="True">
                     <Setter Property="Background" Value="{DynamicResource CursorInactiveBg}"/>
+                    <Setter Property="BorderBrush" Value="{DynamicResource RowBarInactive}"/>
                 </Trigger>
                 <MultiDataTrigger>
                     <MultiDataTrigger.Conditions>
@@ -110,6 +157,7 @@
                     </MultiDataTrigger.Conditions>
                     <Setter Property="Background" Value="{DynamicResource CursorBg}"/>
                     <Setter Property="Foreground" Value="{DynamicResource CursorFg}"/>
+                    <Setter Property="BorderBrush" Value="{DynamicResource RowBarActive}"/>
                 </MultiDataTrigger>
                 <MultiDataTrigger>
                     <MultiDataTrigger.Conditions>
@@ -117,7 +165,7 @@
                         <Condition Binding="{Binding Path=Tag, RelativeSource={RelativeSource AncestorType=ListView}}" Value="active"/>
                         <Condition Binding="{Binding Marked}" Value="True"/>
                     </MultiDataTrigger.Conditions>
-                    <Setter Property="Foreground" Value="#FFFFC9C9"/>
+                    <Setter Property="Foreground" Value="{DynamicResource CursorMarkedFg}"/>
                 </MultiDataTrigger>
             </Style.Triggers>
         </Style>

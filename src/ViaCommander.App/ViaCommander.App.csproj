@@ -1,8 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
+    <NoWarn>$(NoWarn);WPF0001</NoWarn>
     <AssemblyName>ViaCommander</AssemblyName>
     <RootNamespace>ViaCommander.App</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
@@ -12,6 +13,8 @@
   </PropertyGroup>
   <ItemGroup>
     <Using Include="System.IO" />
+    <Resource Include="Assets\bmc-qr.png" />
+    <Resource Include="Assets\Prirucka.html" />
     <ProjectReference Include="..\ViaCommander.Core\ViaCommander.Core.csproj" />
   </ItemGroup>
 </Project>

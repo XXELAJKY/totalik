@@ -194,25 +194,54 @@ public partial class FilePanel : UserControl
 
     // ---------- Disky ----------
 
+    private readonly List<(Button Button, string Root)> _driveButtons = new();
+
     private void BuildDriveBar()
     {
         DriveBar.Children.Clear();
+        _driveButtons.Clear();
         try
         {
             foreach (var d in DriveInfo.GetDrives())
             {
                 var root = d.Name;
-                var letter = root.TrimEnd('\\', '/', ':').ToLowerInvariant();
-                if (letter.Length == 0) letter = "/";
-                var b = new Button { Content = letter, Style = (Style)FindResource("DriveButton"), ToolTip = root };
+                var letter = root.TrimEnd('\\', '/', ':').ToUpperInvariant();
+                var label = letter.Length == 0 ? "/" : letter + ":";
+                var b = new Button { Content = label, Style = (Style)FindResource("DriveButton"), ToolTip = root };
                 b.Click += async (_, _) => { Activated?.Invoke(this); await NavigateAsync(root); FocusList(); };
                 DriveBar.Children.Add(b);
+                _driveButtons.Add((b, root));
             }
         }
         catch { /* nedostupné jednotky nesmú zhodiť okno */ }
-        var net = new Button { Content = "FTP/SFTP…", Style = (Style)FindResource("DriveButton"), Margin = new Thickness(8, 1, 1, 1), ToolTip = "Správca pripojení (Ctrl+F)" };
-        net.Click += (_, _) => { Activated?.Invoke(this); OpenConnectionsRequested?.Invoke(); };
-        DriveBar.Children.Add(net);
+    }
+
+    private void NetButton_Click(object sender, RoutedEventArgs e)
+    {
+        Activated?.Invoke(this);
+        OpenConnectionsRequested?.Invoke();
+    }
+
+    private void UpdateDriveHighlight()
+    {
+        var remote = VfsPath.IsRemote(CurrentPath);
+        NetButton.Tag = remote ? "active" : null;
+        string? root = null;
+        if (!remote)
+        {
+            var local = VfsPath.IsArchivePath(CurrentPath) ? VfsPath.SplitArchive(CurrentPath).Archive : CurrentPath;
+            try { root = System.IO.Path.GetPathRoot(local); } catch { }
+        }
+        foreach (var (b, r) in _driveButtons)
+            b.Tag = root is not null && string.Equals(r, root, StringComparison.OrdinalIgnoreCase) ? "active" : null;
+    }
+
+    private void List_SizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        // stĺpec „Názov“ vyplní zvyšok šírky
+        var others = ((GridView)List.View).Columns.Where(col => !ReferenceEquals(col, NameColumn)).Sum(col => col.ActualWidth);
+        var w = List.ActualWidth - others - SystemParameters.VerticalScrollBarWidth - 14;
+        if (w > 120) NameColumn.Width = w;
     }
 
     // ---------- Aktivita ----------
@@ -303,6 +332,7 @@ public partial class FilePanel : UserControl
         List.ItemsSource = vms;
         PathBox.Text = path;
         UpdateFreeSpace();
+        UpdateDriveHighlight();
         SetupWatcher(path);
         if (TabStrip.SelectedItem is PanelTab tab) { tab.Path = path; TabStrip.Items.Refresh(); }
 

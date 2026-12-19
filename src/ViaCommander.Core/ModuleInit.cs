@@ -1,6 +1,7 @@
 using System.Runtime.CompilerServices;
 using System.Text;
 
+#pragma warning disable CA2255
 namespace ViaCommander.Core;
 
 internal static class ModuleInit

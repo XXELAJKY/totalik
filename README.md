@@ -37,3 +37,13 @@ Zdrojové kódy: `src/ViaCommander.Core` (súborový systém, operácie, FTP/SFT
 
 Verzia 0.1. Jadro je pokryté automatickými testami. Okno (WPF) sa dá zostaviť, ale prvé nasadenie treba vyskúšať na Windows
 (vzhľad, klávesy, ikony). Svetlá téma; tmavá zatiaľ nie je.
+
+## Verzia 0.2 – vzhľad
+
+- Dva štýly okna (Via.Commander, Microsoft 365) a téma svetlá / tmavá / podľa systému (Zobraziť alebo Nastavenie).
+- Väčšie predvolené písmo (14 px), zmena cez Ctrl+ / Ctrl−.
+- Nová lišta diskov, okno „O programe“ (autor VIAIMAGIA.COM, vývoj Claude AI – Anthropic, Buy me a coffee + QR).
+- Používateľská príručka (HTML so snímkami) v menu Pomoc, kláves F1.
+- Aplikácia je teraz na .NET 10 (kvôli vstavanej tmavej téme WPF); jadro zostáva na .NET 8.
+- FTP(S) používa TLS 1.2 (stabilný prenos pri ukončení spojenia).
+- Adresu „Buy me a coffee“ nastavíte v `Dialogs/AboutWindow.cs` (konštanta `CoffeeUrl`).

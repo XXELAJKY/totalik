@@ -97,8 +97,12 @@ public sealed class PanelState
 
 public sealed class AppSettings
 {
-    /// <summary>light, dark alebo system</summary>
-    public string Theme { get; set; } = "light";
+    /// <summary>light, dark alebo system (podľa Windows)</summary>
+    public string Theme { get; set; } = "system";
+    /// <summary>via alebo m365 (štýl okna)</summary>
+    public string Style { get; set; } = "via";
+    /// <summary>Veľkosť písma v programe (px).</summary>
+    public double FontSize { get; set; } = 14;
     public bool ConfirmDelete { get; set; } = true;
     public bool UseRecycleBin { get; set; } = true;
     public bool ShowHidden { get; set; } = true;

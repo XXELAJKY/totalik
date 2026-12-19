@@ -167,6 +167,9 @@ public partial class MainWindow : Window
         Func<Task>? cmd = null;
         switch (key)
         {
+            case Key.F1 when mods == ModifierKeys.None: HelpManual.Open(this); e.Handled = true; return;
+            case Key.OemPlus or Key.Add when mods == ModifierKeys.Control && !inText: ChangeFont(1); e.Handled = true; return;
+            case Key.OemMinus or Key.Subtract when mods == ModifierKeys.Control && !inText: ChangeFont(-1); e.Handled = true; return;
             case Key.F2 when mods == ModifierKeys.None: cmd = RefreshBothAsync; break;
             case Key.F3 when mods == ModifierKeys.None: cmd = ViewAsync; break;
             case Key.F3 when mods == ModifierKeys.Control: _active.SortBy("name"); e.Handled = true; return;
@@ -578,10 +581,38 @@ public partial class MainWindow : Window
         if (new SettingsWindow(this).ShowDialog() == true) await Safe(RefreshBothAsync);
     }
 
-    private void Menu_About(object s, RoutedEventArgs e) =>
-        Dlg.Info(this, "O programe Via.Commander",
-            $"Via.Commander {typeof(MainWindow).Assembly.GetName().Version?.ToString(3)}\nDvojpanelový správca súborov pre Windows.\n\n" +
-            "• FTP, FTPS, SFTP, archívy ZIP / 7z / RAR / TAR\n• Bez telemetrie, program nič sám neodosiela\n" +
-            "• Heslá sa ukladajú iba šifrovane (Windows DPAPI)\n• Beží bez práv správcu\n\n" +
-            $"Nastavenia: {AppPaths.DataDir}");
+    private void Menu_About(object s, RoutedEventArgs e) => new AboutWindow(this).ShowDialog();
+    private void Menu_Help(object s, RoutedEventArgs e) => HelpManual.Open(this);
+
+    // ---------- Vzhľad ----------
+
+    private void ViewMenu_Opened(object sender, RoutedEventArgs e)
+    {
+        var st = Svc.Current.Settings;
+        StyleVia.IsChecked = st.Style != "m365";
+        StyleM365.IsChecked = st.Style == "m365";
+        ThemeLight.IsChecked = st.Theme == "light";
+        ThemeDark.IsChecked = st.Theme == "dark";
+        ThemeSystem.IsChecked = st.Theme is not ("light" or "dark");
+    }
+
+    private static void SetLook(string? style = null, string? theme = null, double? font = null)
+    {
+        var st = Svc.Current.Settings;
+        if (style is not null) st.Style = style;
+        if (theme is not null) st.Theme = theme;
+        if (font is not null) st.FontSize = font.Value;
+        Svc.Current.SaveSettings();
+        Appearance.Apply();
+    }
+
+    private void ChangeFont(int delta) => SetLook(font: Math.Clamp(Svc.Current.Settings.FontSize + delta, 11, 20));
+
+    private void Menu_StyleVia(object s, RoutedEventArgs e) => SetLook(style: "via");
+    private void Menu_StyleM365(object s, RoutedEventArgs e) => SetLook(style: "m365");
+    private void Menu_ThemeLight(object s, RoutedEventArgs e) => SetLook(theme: "light");
+    private void Menu_ThemeDark(object s, RoutedEventArgs e) => SetLook(theme: "dark");
+    private void Menu_ThemeSystem(object s, RoutedEventArgs e) => SetLook(theme: "system");
+    private void Menu_FontSmaller(object s, RoutedEventArgs e) => ChangeFont(-1);
+    private void Menu_FontBigger(object s, RoutedEventArgs e) => ChangeFont(1);
 }
