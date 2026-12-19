@@ -46,4 +46,4 @@ Verzia 0.1. Jadro je pokryté automatickými testami. Okno (WPF) sa dá zostavi�
 - Používateľská príručka (HTML so snímkami) v menu Pomoc, kláves F1.
 - Aplikácia je teraz na .NET 10 (kvôli vstavanej tmavej téme WPF); jadro zostáva na .NET 8.
 - FTP(S) používa TLS 1.2 (stabilný prenos pri ukončení spojenia).
-- Adresu „Buy me a coffee“ nastavíte v `Dialogs/AboutWindow.cs` (konštanta `CoffeeUrl`).
+- Adresa „Buy me a coffee“: https://buymeacoffee.com/viaimagia.com (`Dialogs/AboutWindow.cs`, konštanta `CoffeeUrl`).

@@ -13,7 +13,7 @@ namespace ViaCommander.App.Dialogs;
 public sealed class AboutWindow : Window
 {
     // Adresa stránky „Buy me a coffee“. Zmeňte na presný odkaz autora, ktorý zodpovedá QR kódu.
-    private const string CoffeeUrl = "https://www.buymeacoffee.com/";
+    private const string CoffeeUrl = "https://buymeacoffee.com/viaimagia.com";
     private const string AuthorUrl = "https://viaimagia.com";
 
     public AboutWindow(Window owner)
