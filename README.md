@@ -1,0 +1,39 @@
+# Via.Commander
+
+Dvojpanelový správca súborov pre Windows (náhrada Total Commandera pre interné prostredie).
+Samostatný program – po zostavení je to jeden `ViaCommander.exe`, netreba inštalovať .NET ani práva správcu.
+
+## Funkcie
+
+- Dva panely, záložky (Ctrl+T / Ctrl+W), zoradenie (Ctrl+F3–F6), rýchle hľadanie písaním, označovanie (Insert, Space, `+`, `-`, `*`, pravé tlačidlo)
+- Funkčné klávesy ako v Total Commanderi: **F2** obnoviť, **F3** zobraziť, **F4** upraviť, **F5** kopírovať, **F6** presunúť/premenovať, **F7** nový priečinok, **F8** zmazať, **Shift+F6** premenovať, **Shift+F4** nový súbor, **Alt+F7** hľadať, **Alt+F5** zbaliť do ZIP, **Alt+F9** rozbaliť
+- Archívy otvorené ako priečinky: ZIP (čítanie aj zápis), 7z, RAR, TAR, TAR.GZ/BZ2/XZ (čítanie)
+- FTP, FTPS, SFTP: pripojenia cez **Ctrl+F** alebo priamo adresa do riadka cesty (`sftp://pouzivatel@server:22/cesta`)
+- Kopírovanie/presun medzi čímkoľvek (disk ↔ archív ↔ server) cez frontu na pozadí, s riešením konfliktov, opakovaním pri chybe, kontrolou veľkosti alebo SHA-256 a upratovaním nedokončených súborov
+- Hľadanie podľa masky, textu vo vnútri, aj v archívoch; porovnanie priečinkov; výpočet veľkosti priečinkov
+- Vstavané zobrazenie (text, hex, obrázky) a jednoduchý editor
+
+## Bezpečnosť
+
+- Žiadna telemetria, pri štarte sa nepripája nikam
+- Heslá sa ukladajú iba šifrovane cez Windows DPAPI (viazané na používateľa); inak sa len pýtajú a držia v pamäti
+- SFTP: odtlačok kľúča servera, FTPS: odtlačok certifikátu – pri prvom pripojení aj pri zmene sa pýta na súhlas
+- Nešifrované FTP vyžaduje potvrdenie; FTPS používa TLS 1.2
+- Mazanie ide predvolene do koša; program beží bez práv správcu
+- Prenosný režim: ak je vedľa `ViaCommander.exe` súbor `portable.flag`, nastavenia sú v podpriečinku `data`
+- Nastavenia: `%APPDATA%\ViaCommander` (`settings.json`, `connections.json`, `trusted-hosts.json`, `error.log`)
+
+## Zostavenie
+
+```powershell
+dotnet test tests/ViaCommander.Core.Tests
+.\publish.ps1            # vytvorí dist\win-x64\ViaCommander.exe
+```
+
+Zdrojové kódy: `src/ViaCommander.Core` (súborový systém, operácie, FTP/SFTP, vyhľadávanie – bez závislosti na Windows),
+`src/ViaCommander.App` (WPF okno), `tests/ViaCommander.Core.Tests` (98 testov, vrátane skutočných FTP/FTPS/SFTP serverov).
+
+## Stav
+
+Verzia 0.1. Jadro je pokryté automatickými testami. Okno (WPF) sa dá zostaviť, ale prvé nasadenie treba vyskúšať na Windows
+(vzhľad, klávesy, ikony). Svetlá téma; tmavá zatiaľ nie je.

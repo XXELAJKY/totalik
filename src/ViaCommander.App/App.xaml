@@ -1,0 +1,125 @@
+<Application x:Class="ViaCommander.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             ShutdownMode="OnMainWindowClose">
+    <Application.Resources>
+        <!-- Farby (svetlá téma). Všetko ide cez DynamicResource, takže ďalšiu tému stačí pridať ako slovník. -->
+        <SolidColorBrush x:Key="WindowBg" Color="#FFF3F4F6"/>
+        <SolidColorBrush x:Key="PanelBg" Color="#FFFFFFFF"/>
+        <SolidColorBrush x:Key="TextFg" Color="#FF1B1F24"/>
+        <SolidColorBrush x:Key="MutedFg" Color="#FF6B7280"/>
+        <SolidColorBrush x:Key="BorderBrush" Color="#FFD0D4DA"/>
+        <SolidColorBrush x:Key="ToolbarBg" Color="#FFE9ECF0"/>
+        <SolidColorBrush x:Key="AccentBrush" Color="#FF1D5CBF"/>
+        <SolidColorBrush x:Key="PathActiveBg" Color="#FF1D5CBF"/>
+        <SolidColorBrush x:Key="PathActiveFg" Color="#FFFFFFFF"/>
+        <SolidColorBrush x:Key="PathInactiveBg" Color="#FFD8DCE2"/>
+        <SolidColorBrush x:Key="PathInactiveFg" Color="#FF33383F"/>
+        <SolidColorBrush x:Key="MarkedFg" Color="#FFC62828"/>
+        <SolidColorBrush x:Key="CursorBg" Color="#FF1D5CBF"/>
+        <SolidColorBrush x:Key="CursorFg" Color="#FFFFFFFF"/>
+        <SolidColorBrush x:Key="CursorInactiveBg" Color="#FFC9D3E3"/>
+        <SolidColorBrush x:Key="HeaderBg" Color="#FFF0F2F5"/>
+        <SolidColorBrush x:Key="FKeyBg" Color="#FFE9ECF0"/>
+        <FontFamily x:Key="MonoFont">Consolas, Cascadia Mono, Courier New</FontFamily>
+
+        <Style TargetType="Window">
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="12"/>
+        </Style>
+
+        <Style x:Key="FKeyButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextFg}"/>
+            <Setter Property="BorderThickness" Value="0,0,1,0"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}" Padding="4,5">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#FFD6DEEC"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ToolButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextFg}"/>
+            <Setter Property="Padding" Value="8,3"/>
+            <Setter Property="Margin" Value="1,2"/>
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="3" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#FFD6DEEC"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="DriveButton" TargetType="Button" BasedOn="{StaticResource ToolButton}">
+            <Setter Property="Padding" Value="6,1"/>
+            <Setter Property="Margin" Value="1,1"/>
+            <Setter Property="FontSize" Value="11"/>
+        </Style>
+
+        <!-- Riadok zoznamu súborov: kurzor modrý v aktívnom paneli, bledý v neaktívnom; označené červeno. -->
+        <Style x:Key="FileRow" TargetType="ListViewItem">
+            <Setter Property="Foreground" Value="{DynamicResource TextFg}"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Margin" Value="0"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListViewItem">
+                        <Border Background="{TemplateBinding Background}" Padding="2,1">
+                            <GridViewRowPresenter Content="{TemplateBinding Content}" Columns="{Binding Path=View.Columns, RelativeSource={RelativeSource AncestorType=ListView}}"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Marked}" Value="True">
+                    <Setter Property="Foreground" Value="{DynamicResource MarkedFg}"/>
+                    <Setter Property="FontWeight" Value="SemiBold"/>
+                </DataTrigger>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource CursorInactiveBg}"/>
+                </Trigger>
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding Path=IsSelected, RelativeSource={RelativeSource Self}}" Value="True"/>
+                        <Condition Binding="{Binding Path=Tag, RelativeSource={RelativeSource AncestorType=ListView}}" Value="active"/>
+                    </MultiDataTrigger.Conditions>
+                    <Setter Property="Background" Value="{DynamicResource CursorBg}"/>
+                    <Setter Property="Foreground" Value="{DynamicResource CursorFg}"/>
+                </MultiDataTrigger>
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding Path=IsSelected, RelativeSource={RelativeSource Self}}" Value="True"/>
+                        <Condition Binding="{Binding Path=Tag, RelativeSource={RelativeSource AncestorType=ListView}}" Value="active"/>
+                        <Condition Binding="{Binding Marked}" Value="True"/>
+                    </MultiDataTrigger.Conditions>
+                    <Setter Property="Foreground" Value="#FFFFC9C9"/>
+                </MultiDataTrigger>
+            </Style.Triggers>
+        </Style>
+    </Application.Resources>
+</Application>

@@ -1,0 +1,124 @@
+<Window x:Class="ViaCommander.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:c="clr-namespace:ViaCommander.App.Controls"
+        Title="Via.Commander" Width="1280" Height="800" MinWidth="720" MinHeight="420"
+        Background="{DynamicResource WindowBg}" Foreground="{DynamicResource TextFg}"
+        UseLayoutRounding="True" SnapsToDevicePixels="True">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Menu Grid.Row="0" Background="{DynamicResource WindowBg}">
+            <MenuItem Header="_Súbor">
+                <MenuItem Header="_Pripojenia FTP / SFTP…" InputGestureText="Ctrl+F" Click="Menu_Connections"/>
+                <MenuItem Header="_Hľadať súbory…" InputGestureText="Alt+F7" Click="Menu_Search"/>
+                <Separator/>
+                <MenuItem Header="_Zbaliť do ZIP…" InputGestureText="Alt+F5" Click="Menu_Pack"/>
+                <MenuItem Header="_Rozbaliť archív…" InputGestureText="Alt+F9" Click="Menu_Unpack"/>
+                <Separator/>
+                <MenuItem Header="Pre_menovať" InputGestureText="Shift+F6" Click="Menu_Rename"/>
+                <MenuItem Header="Nový _textový súbor" InputGestureText="Shift+F4" Click="Menu_NewFile"/>
+                <Separator/>
+                <MenuItem Header="_Koniec" InputGestureText="Alt+F4" Click="Menu_Exit"/>
+            </MenuItem>
+            <MenuItem Header="_Označiť">
+                <MenuItem Header="Označiť _skupinu…" InputGestureText="Num +" Click="Menu_MarkGroup"/>
+                <MenuItem Header="_Odznačiť skupinu…" InputGestureText="Num −" Click="Menu_UnmarkGroup"/>
+                <MenuItem Header="Označiť _všetko" InputGestureText="Ctrl+A" Click="Menu_MarkAll"/>
+                <MenuItem Header="Zrušiť označenie" InputGestureText="Ctrl+Num −" Click="Menu_UnmarkAll"/>
+                <MenuItem Header="_Invertovať označenie" InputGestureText="Num *" Click="Menu_Invert"/>
+                <MenuItem Header="Označiť súbory s rovnakou _príponou" Click="Menu_SameExt"/>
+            </MenuItem>
+            <MenuItem Header="_Príkazy">
+                <MenuItem Header="_Nový priečinok" InputGestureText="F7" Click="Menu_NewFolder"/>
+                <MenuItem Header="_Obnoviť" InputGestureText="F2 / Ctrl+R" Click="Menu_Refresh"/>
+                <MenuItem Header="Vypočítať _veľkosť priečinkov" InputGestureText="Alt+Shift+Enter" Click="Menu_Sizes"/>
+                <MenuItem Header="_Porovnať priečinky" Click="Menu_Compare"/>
+                <Separator/>
+                <MenuItem Header="Zameniť _panely" InputGestureText="Ctrl+U" Click="Menu_Swap"/>
+                <MenuItem Header="Druhý panel = tento priečinok" Click="Menu_Mirror"/>
+                <MenuItem Header="Prejsť na _koreň" InputGestureText="Ctrl+\" Click="Menu_Root"/>
+                <MenuItem Header="Prejsť na adresu…" InputGestureText="Ctrl+L" Click="Menu_FocusPath"/>
+            </MenuItem>
+            <MenuItem Header="_Zobraziť">
+                <MenuItem Header="Zoradiť podľa _názvu" InputGestureText="Ctrl+F3" Click="Menu_SortName"/>
+                <MenuItem Header="Zoradiť podľa _prípony" InputGestureText="Ctrl+F4" Click="Menu_SortExt"/>
+                <MenuItem Header="Zoradiť podľa _dátumu" InputGestureText="Ctrl+F5" Click="Menu_SortDate"/>
+                <MenuItem Header="Zoradiť podľa _veľkosti" InputGestureText="Ctrl+F6" Click="Menu_SortSize"/>
+                <Separator/>
+                <MenuItem Header="Nová _záložka" InputGestureText="Ctrl+T" Click="Menu_NewTab"/>
+                <MenuItem Header="Zavrieť záložku" InputGestureText="Ctrl+W" Click="Menu_CloseTab"/>
+                <Separator/>
+                <MenuItem Header="_Fronta operácií" Click="Menu_Queue"/>
+            </MenuItem>
+            <MenuItem Header="_Nastavenie" Click="Menu_Settings"/>
+            <MenuItem Header="_Pomoc">
+                <MenuItem Header="O programe Via.Commander" Click="Menu_About"/>
+            </MenuItem>
+        </Menu>
+
+        <Border Grid.Row="1" Background="{DynamicResource ToolbarBg}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,1">
+            <StackPanel Orientation="Horizontal" Margin="4,0">
+                <Button Style="{StaticResource ToolButton}" Content="⟳  Obnoviť" Click="Menu_Refresh"/>
+                <Button Style="{StaticResource ToolButton}" Content="🔍  Hľadať" Click="Menu_Search"/>
+                <Button Style="{StaticResource ToolButton}" Content="🌐  Pripojenia" Click="Menu_Connections"/>
+                <Rectangle Width="1" Fill="{DynamicResource BorderBrush}" Margin="6,5"/>
+                <Button Style="{StaticResource ToolButton}" Content="📦  Zbaliť" Click="Menu_Pack"/>
+                <Button Style="{StaticResource ToolButton}" Content="📂  Rozbaliť" Click="Menu_Unpack"/>
+                <Button Style="{StaticResource ToolButton}" Content="⇄  Porovnať" Click="Menu_Compare"/>
+                <Rectangle Width="1" Fill="{DynamicResource BorderBrush}" Margin="6,5"/>
+                <Button Style="{StaticResource ToolButton}" Content="⚙  Nastavenie" Click="Menu_Settings"/>
+            </StackPanel>
+        </Border>
+
+        <Grid Grid.Row="2" Margin="4,4,4,2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="6"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <c:FilePanel x:Name="LeftPanel" Grid.Column="0"/>
+            <GridSplitter Grid.Column="1" Width="6" HorizontalAlignment="Stretch" Background="Transparent" Focusable="False"/>
+            <c:FilePanel x:Name="RightPanel" Grid.Column="2"/>
+        </Grid>
+
+        <!-- Príkazový riadok -->
+        <Grid Grid.Row="3" Margin="4,2,4,2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock x:Name="PromptText" Grid.Column="0" VerticalAlignment="Center" Margin="2,0,6,0" MaxWidth="420" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource MutedFg}"/>
+            <TextBox x:Name="CommandLine" Grid.Column="1" Padding="4,3" FontFamily="{StaticResource MonoFont}" PreviewKeyDown="CommandLine_PreviewKeyDown"
+                     Background="{DynamicResource PanelBg}" BorderBrush="{DynamicResource BorderBrush}"/>
+        </Grid>
+
+        <!-- Fronta operácií -->
+        <Border Grid.Row="4" Margin="4,0,4,2" Padding="6,2" Background="{DynamicResource HeaderBg}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="200"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="QueueText" Grid.Column="0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Text="Fronta: nečinná"/>
+                <ProgressBar x:Name="QueueBar" Grid.Column="1" Height="12" Maximum="100" Margin="6,0"/>
+                <Button x:Name="QueueCancel" Grid.Column="2" Content="Zrušiť" Style="{StaticResource ToolButton}" IsEnabled="False" Click="QueueCancel_Click"/>
+                <Button Grid.Column="3" Content="Fronta…" Style="{StaticResource ToolButton}" Click="Menu_Queue"/>
+            </Grid>
+        </Border>
+
+        <!-- Funkčné klávesy -->
+        <Border Grid.Row="5" Background="{DynamicResource FKeyBg}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0">
+            <UniformGrid Rows="1" x:Name="FKeys"/>
+        </Border>
+    </Grid>
+</Window>

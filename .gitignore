@@ -1,0 +1,18 @@
+bin/
+obj/
+dist/
+*.user
+.vs/
+*.suo
+TestResults/
+__pycache__/
+*.pyc
+# nikdy necommitovať tajomstvá a lokálne nastavenia
+connections.json
+trusted-hosts.json
+settings.json
+error.log
+*.pfx
+*.key
+*.pem
+.env

@@ -1,0 +1,111 @@
+<UserControl x:Class="ViaCommander.App.Controls.FilePanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Disky -->
+        <StackPanel x:Name="DriveBar" Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,2"/>
+
+        <!-- Záložky -->
+        <ListBox x:Name="TabStrip" Grid.Row="1" BorderThickness="0" Background="Transparent" Visibility="Collapsed"
+                 SelectionChanged="TabStrip_SelectionChanged" ScrollViewer.VerticalScrollBarVisibility="Disabled"
+                 ScrollViewer.HorizontalScrollBarVisibility="Auto" Focusable="False" PreviewMouseDown="TabStrip_PreviewMouseDown">
+            <ListBox.ItemsPanel>
+                <ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate>
+            </ListBox.ItemsPanel>
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding Header}" Padding="6,1" MaxWidth="160" TextTrimming="CharacterEllipsis" ToolTip="{Binding Path}"/>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <!-- Cesta -->
+        <Border x:Name="PathBorder" Grid.Row="2" Padding="6,3">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBox x:Name="PathBox" Grid.Column="0" BorderThickness="0" Background="Transparent" FontWeight="SemiBold"
+                         VerticalContentAlignment="Center" PreviewKeyDown="PathBox_PreviewKeyDown" GotKeyboardFocus="PathBox_GotKeyboardFocus"
+                         CaretBrush="{Binding Foreground, ElementName=PathBox}"/>
+                <TextBlock x:Name="FreeText" Grid.Column="1" Margin="8,0,0,0" FontSize="11" Opacity="0.85" VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+
+        <!-- Zoznam -->
+        <ListView x:Name="List" Grid.Row="3" BorderThickness="1" ItemContainerStyle="{StaticResource FileRow}"
+                  SelectionMode="Single" Tag="inactive" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling"
+                  ScrollViewer.HorizontalScrollBarVisibility="Disabled" AllowDrop="True"
+                  PreviewMouseLeftButtonDown="List_PreviewMouseLeftButtonDown" MouseDoubleClick="List_MouseDoubleClick"
+                  PreviewMouseRightButtonDown="List_PreviewMouseRightButtonDown" GotKeyboardFocus="List_GotKeyboardFocus"
+                  PreviewTextInput="List_PreviewTextInput" SelectionChanged="List_SelectionChanged"
+                  Background="{DynamicResource PanelBg}" BorderBrush="{DynamicResource BorderBrush}">
+            <ListView.View>
+                <GridView x:Name="Grid" AllowsColumnReorder="False">
+                    <GridView.ColumnHeaderContainerStyle>
+                        <Style TargetType="GridViewColumnHeader">
+                            <Setter Property="Background" Value="{DynamicResource HeaderBg}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource MutedFg}"/>
+                            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+                            <Setter Property="Padding" Value="4,2"/>
+                            <EventSetter Event="Click" Handler="Header_Click"/>
+                        </Style>
+                    </GridView.ColumnHeaderContainerStyle>
+                    <GridViewColumn Header="Názov" Width="230">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal">
+                                    <Image Source="{Binding Icon}" Width="16" Height="16" Margin="0,0,5,0" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                    <TextBlock Text="{Binding DisplayName}" TextTrimming="CharacterEllipsis"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Header="Prip." Width="50">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate><TextBlock Text="{Binding Ext}"/></DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Header="Veľkosť" Width="78">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate><TextBlock Text="{Binding SizeText}" TextAlignment="Right" Width="68"/></DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Header="Dátum" Width="116">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate><TextBlock Text="{Binding DateText}"/></DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Header="Atr." Width="40">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate><TextBlock Text="{Binding Attr}"/></DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                </GridView>
+            </ListView.View>
+        </ListView>
+
+        <!-- Rýchle hľadanie -->
+        <Border x:Name="QuickBorder" Grid.Row="4" Visibility="Collapsed" Padding="6,2" Background="{DynamicResource HeaderBg}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1,0,1,0">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Hľadať: " Foreground="{DynamicResource MutedFg}"/>
+                <TextBlock x:Name="QuickText" FontWeight="SemiBold"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Stavový riadok -->
+        <Border Grid.Row="5" Padding="6,3" Background="{DynamicResource HeaderBg}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1,1,1,1">
+            <TextBlock x:Name="StatusText" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource MutedFg}"/>
+        </Border>
+    </Grid>
+</UserControl>
