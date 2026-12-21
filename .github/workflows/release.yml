@@ -1,0 +1,43 @@
+name: Vydanie
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+      - name: Testy jadra
+        run: dotnet test tests/ViaCommander.Core.Tests -c Release
+      - name: Zostavenie
+        shell: pwsh
+        run: |
+          dotnet publish src/ViaCommander.App -c Release -r win-x64 --self-contained true `
+            -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -o out
+          $version = ([xml](Get-Content Directory.Build.props)).Project.PropertyGroup.Version
+          $hash = (Get-FileHash out/ViaCommander.exe -Algorithm SHA256).Hash
+          New-Item -ItemType Directory -Force files | Out-Null
+          Copy-Item out/ViaCommander.exe files/ViaCommander.exe
+          Compress-Archive -Path out/ViaCommander.exe, README.md -DestinationPath "files/Via.Commander-$version-win-x64.zip"
+          @{ version = $version; file = 'ViaCommander.exe'; sha256 = $hash } | ConvertTo-Json | Set-Content files/latest.json -Encoding utf8
+          "VERSION=$version" | Out-File -Append -FilePath $env:GITHUB_ENV
+      - name: Zverejnenie vydania (pevná značka latest-build)
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release delete latest-build --cleanup-tag -y || true
+          gh release create latest-build files/* --target "$GITHUB_SHA" \
+            --title "Via.Commander $VERSION" --notes "Najnovšie zostavenie ${GITHUB_SHA::7}."

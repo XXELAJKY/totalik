@@ -106,6 +106,8 @@ public sealed class AppSettings
     public bool ConfirmDelete { get; set; } = true;
     public bool UseRecycleBin { get; set; } = true;
     public bool ShowHidden { get; set; } = true;
+    /// <summary>Po štarte (s oneskorením) a potom každé 4 h hľadať novú verziu.</summary>
+    public bool AutoUpdateCheck { get; set; } = true;
     public VerifyMode Verify { get; set; } = VerifyMode.Size;
     /// <summary>Externý editor pre F4 (prázdne = vstavaný editor).</summary>
     public string? ExternalEditor { get; set; }

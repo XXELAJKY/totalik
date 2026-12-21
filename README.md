@@ -47,3 +47,11 @@ Verzia 0.1. Jadro je pokryté automatickými testami. Okno (WPF) sa dá zostavi�
 - Aplikácia je teraz na .NET 10 (kvôli vstavanej tmavej téme WPF); jadro zostáva na .NET 8.
 - FTP(S) používa TLS 1.2 (stabilný prenos pri ukončení spojenia).
 - Adresa „Buy me a coffee“: https://buymeacoffee.com/viaimagia.com (`Dialogs/AboutWindow.cs`, konštanta `CoffeeUrl`).
+
+## Verzia 0.3 – automatické aktualizácie
+
+- Program po štarte (o 60 s) a každé 4 h skontroluje `latest.json` na GitHub Release so značkou `latest-build` (variant A: verejný repozitár). Súbor sa stiahne na pozadí, overí sa SHA-256 a v okne sa ukáže „Nainštalovať a reštartovať“.
+- Ručne: Pomoc → Skontrolovať aktualizácie. Vypnutie: Nastavenie → Automaticky hľadať aktualizácie.
+- CI: `.github/workflows/release.yml` pri každom pushi na `main` otestuje, zostaví a zverejní vydanie. Verzia sa berie z `Directory.Build.props`; **pri každom vydaní ju treba zvýšiť**, program porovnáva čísla verzií.
+- Adresa vydaní je v `UpdateService.DefaultFeed` (Core/Updates).
+- Výmena exe: pomocný skript počká na ukončenie programu, prekopíruje súbor a spustí ho znova. Vyžaduje právo zápisu do priečinka programu.

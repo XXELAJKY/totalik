@@ -23,6 +23,7 @@ public partial class App : Application
             EventManager.RegisterClassHandler(typeof(Window), FrameworkElement.LoadedEvent,
                 new RoutedEventHandler((s, _) => { if (s is Window w) Appearance.ApplyTo(w); }));
             CleanTempCache();
+            AppUpdater.Start();
             new MainWindow().Show();
         }
         catch (Exception ex)

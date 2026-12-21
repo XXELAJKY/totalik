@@ -5,6 +5,7 @@ using System.Windows.Documents;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using ViaCommander.App.Services;
 using ViaCommander.Core.Config;
 
 namespace ViaCommander.App.Dialogs;
@@ -36,7 +37,7 @@ public sealed class AboutWindow : Window
         head.Children.Add(Logo());
         var titles = new StackPanel { Margin = new Thickness(14, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
         titles.Children.Add(new TextBlock { Text = "Via.Commander", FontSize = 26, FontWeight = FontWeights.Bold });
-        var ver = new TextBlock { Text = $"Verzia {typeof(AboutWindow).Assembly.GetName().Version?.ToString(3)} · dvojpanelový správca súborov" };
+        var ver = new TextBlock { Text = $"Verzia {AppUpdater.CurrentVersion} · dvojpanelový správca súborov" };
         ver.SetResourceReference(TextBlock.ForegroundProperty, "MutedFg");
         titles.Children.Add(ver);
         head.Children.Add(titles);
@@ -76,6 +77,20 @@ public sealed class AboutWindow : Window
         var path = new TextBlock { Text = AppPaths.DataDir, FontFamily = (FontFamily)Application.Current.FindResource("MonoFont"), TextWrapping = TextWrapping.Wrap, FontSize = 12 };
         path.SetResourceReference(TextBlock.ForegroundProperty, "MutedFg");
         left.Children.Add(path);
+        var upd = new Button { Content = "Skontrolovať aktualizácie", HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 12, 0, 0), Padding = new Thickness(10, 5, 10, 5) };
+        upd.Click += async (_, _) =>
+        {
+            upd.IsEnabled = false;
+            await AppUpdater.CheckAsync(manual: true);
+            upd.Content = AppUpdater.State switch
+            {
+                UpdateState.Failed => "Kontrola zlyhala: " + AppUpdater.LastError,
+                UpdateState.Idle => "Máte najnovšiu verziu",
+                _ => $"Nová verzia {AppUpdater.AvailableVersion} (pozri lištu v hlavnom okne)"
+            };
+            upd.IsEnabled = AppUpdater.State == UpdateState.Failed;
+        };
+        left.Children.Add(upd);
         Grid.SetColumn(left, 0);
         root.Children.Add(left);
 

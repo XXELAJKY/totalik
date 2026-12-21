@@ -9,6 +9,7 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
@@ -75,6 +76,7 @@
             <MenuItem Header="_Nastavenie" Click="Menu_Settings"/>
             <MenuItem Header="_Pomoc">
                 <MenuItem Header="Používateľská príručka" InputGestureText="F1" Click="Menu_Help"/>
+                <MenuItem Header="Skontrolovať _aktualizácie" Click="Menu_CheckUpdates"/>
                 <Separator/>
                 <MenuItem Header="O programe Via.Commander" Click="Menu_About"/>
             </MenuItem>
@@ -95,7 +97,16 @@
             </StackPanel>
         </Border>
 
-        <Grid Grid.Row="2" Margin="4,4,4,2">
+        <Border x:Name="UpdateBar" Grid.Row="2" Visibility="Collapsed" Margin="4,4,4,0" Padding="10,6" CornerRadius="4"
+                Background="{DynamicResource HeaderBg}" BorderBrush="{DynamicResource AccentBrush}" BorderThickness="1">
+            <DockPanel>
+                <Button x:Name="UpdateClose" DockPanel.Dock="Right" Content="✕" Style="{StaticResource ToolButton}" Padding="8,2" Margin="8,0,0,0" Click="UpdateClose_Click" ToolTip="Skryť"/>
+                <Button x:Name="UpdateInstall" DockPanel.Dock="Right" Content="Nainštalovať a reštartovať" Style="{StaticResource ToolButton}" Padding="12,3" Click="UpdateInstall_Click"/>
+                <TextBlock x:Name="UpdateText" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+            </DockPanel>
+        </Border>
+
+        <Grid Grid.Row="3" Margin="4,4,4,2">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="6"/>
@@ -107,7 +118,7 @@
         </Grid>
 
         <!-- Príkazový riadok -->
-        <Grid Grid.Row="3" Margin="4,2,4,2">
+        <Grid Grid.Row="4" Margin="4,2,4,2">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="*"/>
@@ -118,7 +129,7 @@
         </Grid>
 
         <!-- Fronta operácií -->
-        <Border Grid.Row="4" Margin="4,0,4,2" Padding="6,2" Background="{DynamicResource HeaderBg}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+        <Border Grid.Row="5" Margin="4,0,4,2" Padding="6,2" Background="{DynamicResource HeaderBg}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
@@ -134,7 +145,7 @@
         </Border>
 
         <!-- Funkčné klávesy -->
-        <Border Grid.Row="5" Background="{DynamicResource FKeyBg}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" MinHeight="34">
+        <Border Grid.Row="6" Background="{DynamicResource FKeyBg}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" MinHeight="34">
             <UniformGrid Rows="1" x:Name="FKeys"/>
         </Border>
     </Grid>

@@ -42,6 +42,7 @@ public partial class MainWindow : Window
         PreviewKeyDown += MainWindow_PreviewKeyDown;
         Loaded += async (_, _) => await Safe(LoadStateAsync);
         Closing += MainWindow_Closing;
+        AppUpdater.Changed += () => Dispatcher.BeginInvoke(RefreshUpdateBar);
     }
 
     private FilePanel Other => ReferenceEquals(_active, LeftPanel) ? RightPanel : LeftPanel;
@@ -582,6 +583,46 @@ public partial class MainWindow : Window
     }
 
     private void Menu_About(object s, RoutedEventArgs e) => new AboutWindow(this).ShowDialog();
+    private bool _updateDismissed;
+
+    private void RefreshUpdateBar()
+    {
+        switch (AppUpdater.State)
+        {
+            case UpdateState.Downloading:
+                UpdateText.Text = $"Sťahuje sa nová verzia {AppUpdater.AvailableVersion} ({AppUpdater.Progress:P0})…";
+                UpdateInstall.Visibility = Visibility.Collapsed;
+                UpdateBar.Visibility = _updateDismissed ? Visibility.Collapsed : Visibility.Visible;
+                break;
+            case UpdateState.Ready:
+                UpdateText.Text = $"Nová verzia {AppUpdater.AvailableVersion} je pripravená (teraz {AppUpdater.CurrentVersion}).";
+                UpdateInstall.Visibility = Visibility.Visible;
+                UpdateBar.Visibility = _updateDismissed ? Visibility.Collapsed : Visibility.Visible;
+                break;
+            default:
+                UpdateBar.Visibility = Visibility.Collapsed;
+                break;
+        }
+    }
+
+    private void UpdateClose_Click(object s, RoutedEventArgs e) { _updateDismissed = true; UpdateBar.Visibility = Visibility.Collapsed; }
+
+    private void UpdateInstall_Click(object s, RoutedEventArgs e)
+    {
+        var err = AppUpdater.InstallNow();
+        if (err is not null) Dlg.Info(this, "Aktualizácia sa nezačala", err, true);
+        else Application.Current.Shutdown();
+    }
+
+    private async void Menu_CheckUpdates(object s, RoutedEventArgs e)
+    {
+        _updateDismissed = false;
+        if (AppUpdater.State == UpdateState.Ready) { RefreshUpdateBar(); return; }
+        await AppUpdater.CheckAsync(manual: true);
+        if (AppUpdater.State == UpdateState.Failed) Dlg.Info(this, "Aktualizácie", "Kontrola zlyhala:\n" + AppUpdater.LastError, true);
+        else if (AppUpdater.State == UpdateState.Idle) Dlg.Info(this, "Aktualizácie", $"Máte najnovšiu verziu ({AppUpdater.CurrentVersion}).", false);
+    }
+
     private void Menu_Help(object s, RoutedEventArgs e) => HelpManual.Open(this);
 
     // ---------- Vzhľad ----------
