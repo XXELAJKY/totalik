@@ -19,12 +19,33 @@ public partial class App : Application
         try
         {
             Svc.Create();
+            SplashWindow? splash = null;
+            DateTime splashAt = default;
+            if (SplashWindow.ShouldShow())
+            {
+                splash = new SplashWindow();
+                splash.Show();
+                splashAt = DateTime.UtcNow;
+                splash.Report("Načítavam nastavenia…", 0.2);
+                SplashWindow.MarkShown();
+            }
             Appearance.Apply();
             EventManager.RegisterClassHandler(typeof(Window), FrameworkElement.LoadedEvent,
                 new RoutedEventHandler((s, _) => { if (s is Window w) Appearance.ApplyTo(w); }));
             CleanTempCache();
             AppUpdater.Start();
-            new MainWindow().Show();
+            splash?.Report("Pripravujem okno…", 0.55);
+            var main = new MainWindow();
+            main.Show();
+            if (splash is not null)
+            {
+                splash.Report("Hotovo", 1.0);
+                // ukáž aspoň ~1,5 s, potom zavri (kliknutie alebo kláves zavrie hneď)
+                var wait = TimeSpan.FromMilliseconds(1500) - (DateTime.UtcNow - splashAt);
+                var tm = new DispatcherTimer { Interval = wait > TimeSpan.Zero ? wait : TimeSpan.FromMilliseconds(100) };
+                tm.Tick += (_, _) => { tm.Stop(); try { splash.Close(); } catch { } main.Activate(); };
+                tm.Start();
+            }
         }
         catch (Exception ex)
         {

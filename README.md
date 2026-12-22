@@ -55,3 +55,7 @@ Verzia 0.1. Jadro je pokryté automatickými testami. Okno (WPF) sa dá zostavi�
 - CI: `.github/workflows/release.yml` pri každom pushi na `main` otestuje, zostaví a zverejní vydanie. Verzia sa berie z `Directory.Build.props`; **pri každom vydaní ju treba zvýšiť**, program porovnáva čísla verzií.
 - Adresa vydaní je v `UpdateService.DefaultFeed` (Core/Updates).
 - Výmena exe: pomocný skript počká na ukončenie programu, prekopíruje súbor a spustí ho znova. Vyžaduje právo zápisu do priečinka programu.
+
+## Verzia 0.4 – úvodná obrazovka
+
+- Úvodná obrazovka (návrh C): zobrazí sa pri prvom štarte v daný deň a po zmene verzie; zavrie sa sama alebo kliknutím/klávesom. Vypnutie: Nastavenie → Úvodná obrazovka.

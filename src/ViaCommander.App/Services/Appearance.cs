@@ -122,6 +122,7 @@ public static class Appearance
 
     public static void ApplyTo(Window w)
     {
+        if (w.Tag as string == "nostyle") return;
         w.FontSize = Math.Clamp(Svc.Current.Settings.FontSize, 11, 20);
         w.SetResourceReference(Window.BackgroundProperty, "WindowBg");
         w.SetResourceReference(Window.ForegroundProperty, "TextFg");

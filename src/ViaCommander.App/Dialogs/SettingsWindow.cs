@@ -30,6 +30,8 @@ public sealed class SettingsWindow : Window
         root.Children.Add(new Separator { Margin = new Thickness(0, 14, 0, 12) });
         var autoUpd = new CheckBox { Content = "Automaticky hľadať aktualizácie (po štarte a každé 4 h)", IsChecked = s.AutoUpdateCheck, Margin = new Thickness(0, 0, 0, 6) };
         root.Children.Add(autoUpd);
+        var splashChk = new CheckBox { Content = "Úvodná obrazovka (raz denne a po aktualizácii)", IsChecked = s.ShowSplash, Margin = new Thickness(0, 0, 0, 6) };
+        root.Children.Add(splashChk);
         var confirm = new CheckBox { Content = "Pýtať sa pred zmazaním", IsChecked = s.ConfirmDelete, Margin = new Thickness(0, 0, 0, 6) };
         var recycle = new CheckBox { Content = "Mazať do koša (iba lokálne súbory)", IsChecked = s.UseRecycleBin, Margin = new Thickness(0, 0, 0, 6) };
         var hidden = new CheckBox { Content = "Zobrazovať skryté súbory", IsChecked = s.ShowHidden, Margin = new Thickness(0, 0, 0, 6) };
@@ -48,6 +50,7 @@ public sealed class SettingsWindow : Window
             s.Theme = theme.SelectedIndex switch { 0 => "light", 1 => "dark", _ => "system" };
             s.FontSize = sizes[Math.Max(0, font.SelectedIndex)];
             s.AutoUpdateCheck = autoUpd.IsChecked == true;
+            s.ShowSplash = splashChk.IsChecked == true;
             s.ConfirmDelete = confirm.IsChecked == true;
             s.UseRecycleBin = recycle.IsChecked == true;
             s.ShowHidden = hidden.IsChecked == true;

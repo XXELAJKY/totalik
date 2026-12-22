@@ -108,6 +108,10 @@ public sealed class AppSettings
     public bool ShowHidden { get; set; } = true;
     /// <summary>Po štarte (s oneskorením) a potom každé 4 h hľadať novú verziu.</summary>
     public bool AutoUpdateCheck { get; set; } = true;
+    /// <summary>Úvodná obrazovka: raz denne a po aktualizácii.</summary>
+    public bool ShowSplash { get; set; } = true;
+    public string? LastSplashDate { get; set; }
+    public string? LastSplashVersion { get; set; }
     public VerifyMode Verify { get; set; } = VerifyMode.Size;
     /// <summary>Externý editor pre F4 (prázdne = vstavaný editor).</summary>
     public string? ExternalEditor { get; set; }
