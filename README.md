@@ -59,3 +59,6 @@ Verzia 0.1. Jadro je pokryté automatickými testami. Okno (WPF) sa dá zostavi�
 ## Verzia 0.4 – úvodná obrazovka
 
 - Úvodná obrazovka (návrh C): zobrazí sa pri prvom štarte v daný deň a po zmene verzie; zavrie sa sama alebo kliknutím/klávesom. Vypnutie: Nastavenie → Úvodná obrazovka.
+
+### 0.4.1
+- Oprava: po zatvorení úvodnej obrazovky sa program ukončil (úvodné okno sa považovalo za hlavné).

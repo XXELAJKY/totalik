@@ -36,6 +36,7 @@ public partial class App : Application
             AppUpdater.Start();
             splash?.Report("Pripravujem okno…", 0.55);
             var main = new MainWindow();
+            MainWindow = main; // úvodná obrazovka vznikla skôr, no hlavné okno je MainWindow (inak jej zatvorenie ukončí program)
             main.Show();
             if (splash is not null)
             {
