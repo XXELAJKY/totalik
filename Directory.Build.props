@@ -4,7 +4,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
-    <Version>0.4.1</Version>
+    <Version>0.4.2</Version>
     <Product>Via.Commander</Product>
     <InvariantGlobalization>false</InvariantGlobalization>
   </PropertyGroup>

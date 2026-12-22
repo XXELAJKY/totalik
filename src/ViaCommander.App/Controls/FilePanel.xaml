@@ -53,7 +53,7 @@
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <TextBox x:Name="PathBox" Grid.Column="0" BorderThickness="0" Background="Transparent" FontWeight="SemiBold"
-                         VerticalContentAlignment="Center" PreviewKeyDown="PathBox_PreviewKeyDown" GotKeyboardFocus="PathBox_GotKeyboardFocus"
+                         VerticalContentAlignment="Center" PreviewKeyDown="PathBox_PreviewKeyDown" GotKeyboardFocus="PathBox_GotKeyboardFocus" LostKeyboardFocus="PathBox_LostKeyboardFocus"
                          CaretBrush="{Binding Foreground, ElementName=PathBox}"/>
                 <TextBlock x:Name="FreeText" Grid.Column="1" Margin="8,0,0,0" FontSize="{DynamicResource AppFontSizeSmall}" Opacity="0.9" VerticalAlignment="Center"/>
             </Grid>

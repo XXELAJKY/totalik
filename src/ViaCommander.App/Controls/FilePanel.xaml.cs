@@ -267,7 +267,15 @@ public partial class FilePanel : UserControl
     }
 
     private void List_GotKeyboardFocus(object sender, KeyboardFocusChangedEventArgs e) => Activated?.Invoke(this);
-    private void PathBox_GotKeyboardFocus(object sender, KeyboardFocusChangedEventArgs e) { Activated?.Invoke(this); PathBox.SelectAll(); }
+    private void PathBox_GotKeyboardFocus(object sender, KeyboardFocusChangedEventArgs e)
+    {
+        Activated?.Invoke(this);
+        // pri úprave motív textového poľa kreslí vlastné pozadie (svetlé/tmavé), preto text v téme okna, nie biely z modrého pruhu
+        PathBox.SetResourceReference(ForegroundProperty, "TextFg");
+        PathBox.SelectAll();
+    }
+
+    private void PathBox_LostKeyboardFocus(object sender, KeyboardFocusChangedEventArgs e) => SetActive(_isActive);
     private void List_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e) => Activated?.Invoke(this);
 
     // ---------- Navigácia ----------

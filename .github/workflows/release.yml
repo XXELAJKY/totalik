@@ -8,6 +8,11 @@ on:
 permissions:
   contents: write
 
+# vydania idú po jednom, aby sa starší build nikdy nepreplietol s novším
+concurrency:
+  group: vydanie
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: windows-latest

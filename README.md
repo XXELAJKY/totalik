@@ -62,3 +62,6 @@ Verzia 0.1. Jadro je pokryté automatickými testami. Okno (WPF) sa dá zostavi�
 
 ### 0.4.1
 - Oprava: po zatvorení úvodnej obrazovky sa program ukončil (úvodné okno sa považovalo za hlavné).
+
+### 0.4.2
+- Oprava: pri úprave cesty (kliknutie do poľa nad panelom) bol text neviditeľný (biely na bielom); teraz je v farbe témy.
